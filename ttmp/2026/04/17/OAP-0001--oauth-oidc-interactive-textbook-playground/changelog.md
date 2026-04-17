@@ -73,3 +73,15 @@ Step 7: shared widget primitives (RequestResponsePane, TraceView, JsonView, Copy
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/widgets/RequestResponsePane.tsx — 3-col widget chrome with trace pane
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/widgets/TraceView.tsx — Per-request trace card rendering
 
+
+## 2026-04-17
+
+Step 8: chapters 1-4 (Why OAuth, Clients, Auth Code Flow, PKCE) implemented with live widgets + /labs/callback landing
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter1_WhyOAuth.tsx — discovery inspector
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter3_AuthCodeFlow.tsx — redirect-based auth code flow widget
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter4_PKCE.tsx — PKCE S256 vs plain generator
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/pages/CallbackLanding.tsx — OAuth callback landing + redux dispatch
+

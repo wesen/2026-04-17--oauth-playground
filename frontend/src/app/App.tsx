@@ -8,6 +8,9 @@ import { Chapter1_WhyOAuth } from "@/chapters/Chapter1_WhyOAuth";
 import { Chapter2_Clients } from "@/chapters/Chapter2_Clients";
 import { Chapter3_AuthCodeFlow } from "@/chapters/Chapter3_AuthCodeFlow";
 import { Chapter4_PKCE } from "@/chapters/Chapter4_PKCE";
+import { Chapter5_AuthRequest } from "@/chapters/Chapter5_AuthRequest";
+import { Chapter6_TokenEndpoint } from "@/chapters/Chapter6_TokenEndpoint";
+import { Chapter7_IDTokens } from "@/chapters/Chapter7_IDTokens";
 
 interface Chapter {
   num: string;
@@ -24,9 +27,9 @@ const chapters: Chapter[] = [
   { num: "2", slug: "clients-scopes-grants", title: "Clients, Scopes, Grants", Component: Chapter2_Clients },
   { num: "3", slug: "auth-code-flow", title: "Authorization Code Flow", Component: Chapter3_AuthCodeFlow },
   { num: "4", slug: "pkce", title: "PKCE", Component: Chapter4_PKCE },
-  { num: "5", slug: "authorization-request", title: "The Authorization Request" },
-  { num: "6", slug: "token-endpoint", title: "The Token Endpoint" },
-  { num: "7", slug: "id-tokens", title: "ID Tokens (OIDC)" },
+  { num: "5", slug: "authorization-request", title: "The Authorization Request", Component: Chapter5_AuthRequest },
+  { num: "6", slug: "token-endpoint", title: "The Token Endpoint", Component: Chapter6_TokenEndpoint },
+  { num: "7", slug: "id-tokens", title: "ID Tokens (OIDC)", Component: Chapter7_IDTokens },
   { num: "8", slug: "access-tokens", title: "Access Tokens & Introspection" },
   { num: "9", slug: "refresh-tokens", title: "Refresh Tokens" },
   { num: "10", slug: "threat-model", title: "Threat Model" },
