@@ -12,6 +12,8 @@ import (
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
+
+	"github.com/wesen/oauth-playground/internal/oidc"
 )
 
 func main() {
@@ -34,7 +36,20 @@ func main() {
 		_, _ = w.Write([]byte("ok\n"))
 	})
 
-	// TODO(OAP-0001 task 2): wire oidc.Server.Routes(mux) here
+	oidcServer, err := oidc.New(oidc.Config{
+		Issuer: *issuer,
+	})
+	if err != nil {
+		log.Fatal().Err(err).Msg("failed to init embedded OIDC server")
+	}
+	oidcServer.Routes(mux)
+	log.Info().
+		Str("issuer", *issuer).
+		Str("dev_client_id", "dev-client").
+		Str("dev_redirect_uri", *issuer+"/dev/callback").
+		Str("default_user", oidcServer.User).
+		Msg("embedded OIDC server ready")
+
 	// TODO(OAP-0001 task 3): wire lab.Handler under /api/lab/
 	// TODO(OAP-0001 task 5): serve embedded SPA at /
 

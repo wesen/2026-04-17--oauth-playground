@@ -2,7 +2,7 @@
 
 ## TODO
 
-- [ ] Add tasks here
+- [x] Add tasks here
 
 - [ ] Scaffold repo (go.mod, layout, Makefile, README)
 - [ ] Vendor the OIDC server into internal/oidc
