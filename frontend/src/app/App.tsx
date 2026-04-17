@@ -1,22 +1,29 @@
 import { NavLink, Route, Routes } from "react-router-dom";
+import type { ComponentType } from "react";
 
 import { Home } from "@/pages/Home";
 import { ChapterPlaceholder } from "@/pages/ChapterPlaceholder";
+import { CallbackLanding } from "@/pages/CallbackLanding";
+import { Chapter1_WhyOAuth } from "@/chapters/Chapter1_WhyOAuth";
+import { Chapter2_Clients } from "@/chapters/Chapter2_Clients";
+import { Chapter3_AuthCodeFlow } from "@/chapters/Chapter3_AuthCodeFlow";
+import { Chapter4_PKCE } from "@/chapters/Chapter4_PKCE";
 
 interface Chapter {
   num: string;
   slug: string;
   title: string;
+  Component?: ComponentType;
 }
 
 // Chapter list drives both the sidebar nav and the router. The real pages
 // land in tasks 7-10; for now everything except Home points at a shared
 // placeholder so the frontend is runnable end-to-end today.
 const chapters: Chapter[] = [
-  { num: "1", slug: "why-oauth", title: "Why OAuth?" },
-  { num: "2", slug: "clients-scopes-grants", title: "Clients, Scopes, Grants" },
-  { num: "3", slug: "auth-code-flow", title: "Authorization Code Flow" },
-  { num: "4", slug: "pkce", title: "PKCE" },
+  { num: "1", slug: "why-oauth", title: "Why OAuth?", Component: Chapter1_WhyOAuth },
+  { num: "2", slug: "clients-scopes-grants", title: "Clients, Scopes, Grants", Component: Chapter2_Clients },
+  { num: "3", slug: "auth-code-flow", title: "Authorization Code Flow", Component: Chapter3_AuthCodeFlow },
+  { num: "4", slug: "pkce", title: "PKCE", Component: Chapter4_PKCE },
   { num: "5", slug: "authorization-request", title: "The Authorization Request" },
   { num: "6", slug: "token-endpoint", title: "The Token Endpoint" },
   { num: "7", slug: "id-tokens", title: "ID Tokens (OIDC)" },
@@ -47,11 +54,14 @@ export function App() {
       <main className="content">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/labs/callback" element={<CallbackLanding />} />
           {chapters.map((c) => (
             <Route
               key={c.slug}
               path={`/ch/${c.slug}`}
-              element={<ChapterPlaceholder num={c.num} title={c.title} />}
+              element={
+                c.Component ? <c.Component /> : <ChapterPlaceholder num={c.num} title={c.title} />
+              }
             />
           ))}
           <Route path="*" element={<Home />} />

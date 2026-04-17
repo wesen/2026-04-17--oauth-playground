@@ -62,3 +62,14 @@ Step 6: React+Vite+RTK-Query frontend scaffolded with 11-chapter route table; go
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/app/flowSlice.ts — Cross-chapter state (PKCE
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/vite.config.ts — Dev-server proxy for all backend paths
 
+
+## 2026-04-17
+
+Step 7: shared widget primitives (RequestResponsePane, TraceView, JsonView, CopyButton, ConceptCallout) + dark-theme CSS
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/styles/global.css — Widget styles and dark-theme palette
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/widgets/RequestResponsePane.tsx — 3-col widget chrome with trace pane
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/widgets/TraceView.tsx — Per-request trace card rendering
+
