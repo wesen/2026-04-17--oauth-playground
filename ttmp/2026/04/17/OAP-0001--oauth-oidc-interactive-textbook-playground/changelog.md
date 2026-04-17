@@ -85,3 +85,13 @@ Step 8: chapters 1-4 (Why OAuth, Clients, Auth Code Flow, PKCE) implemented with
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter4_PKCE.tsx — PKCE S256 vs plain generator
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/pages/CallbackLanding.tsx — OAuth callback landing + redux dispatch
 
+
+## 2026-04-17
+
+Step 9: chapters 5-7 (Auth Request inspector, Token Endpoint exchange, ID Tokens + JWKS verification)
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter6_TokenEndpoint.tsx — token exchange widget
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter7_IDTokens.tsx — JWT decoder + JWKS verifier
+

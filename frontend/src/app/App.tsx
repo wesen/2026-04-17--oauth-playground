@@ -11,6 +11,9 @@ import { Chapter4_PKCE } from "@/chapters/Chapter4_PKCE";
 import { Chapter5_AuthRequest } from "@/chapters/Chapter5_AuthRequest";
 import { Chapter6_TokenEndpoint } from "@/chapters/Chapter6_TokenEndpoint";
 import { Chapter7_IDTokens } from "@/chapters/Chapter7_IDTokens";
+import { Chapter8_AccessTokens } from "@/chapters/Chapter8_AccessTokens";
+import { Chapter9_Refresh } from "@/chapters/Chapter9_Refresh";
+import { Chapter10_ThreatModel } from "@/chapters/Chapter10_ThreatModel";
 
 interface Chapter {
   num: string;
@@ -30,9 +33,9 @@ const chapters: Chapter[] = [
   { num: "5", slug: "authorization-request", title: "The Authorization Request", Component: Chapter5_AuthRequest },
   { num: "6", slug: "token-endpoint", title: "The Token Endpoint", Component: Chapter6_TokenEndpoint },
   { num: "7", slug: "id-tokens", title: "ID Tokens (OIDC)", Component: Chapter7_IDTokens },
-  { num: "8", slug: "access-tokens", title: "Access Tokens & Introspection" },
-  { num: "9", slug: "refresh-tokens", title: "Refresh Tokens" },
-  { num: "10", slug: "threat-model", title: "Threat Model" },
+  { num: "8", slug: "access-tokens", title: "Access Tokens & Introspection", Component: Chapter8_AccessTokens },
+  { num: "9", slug: "refresh-tokens", title: "Refresh Tokens", Component: Chapter9_Refresh },
+  { num: "10", slug: "threat-model", title: "Threat Model", Component: Chapter10_ThreatModel },
   { num: "11", slug: "wiring", title: "Wiring into client-side-chat" },
 ];
 
