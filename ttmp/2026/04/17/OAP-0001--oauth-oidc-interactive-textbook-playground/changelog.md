@@ -49,3 +49,16 @@ Step 5: all 9 lab endpoints implemented; oidc.Server patched to grant scopes and
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/lab/pkce.go — code_verifier + S256 challenge generator
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/oidc/server.go — auto-grant scopes and fix introspection subject lookup
 
+
+## 2026-04-17
+
+Step 6: React+Vite+RTK-Query frontend scaffolded with 11-chapter route table; go:embed wires dist into the single binary; SPA fallback handler tested
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/embed.go — go:embed all:dist for single-binary build
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/api/labApi.ts — RTK Query slice typed against all /api/lab/* endpoints
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/app/App.tsx — Sidebar + chapter routes
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/app/flowSlice.ts — Cross-chapter state (PKCE
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/vite.config.ts — Dev-server proxy for all backend paths
+
