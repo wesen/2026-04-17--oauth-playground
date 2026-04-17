@@ -14,6 +14,7 @@ import { Chapter7_IDTokens } from "@/chapters/Chapter7_IDTokens";
 import { Chapter8_AccessTokens } from "@/chapters/Chapter8_AccessTokens";
 import { Chapter9_Refresh } from "@/chapters/Chapter9_Refresh";
 import { Chapter10_ThreatModel } from "@/chapters/Chapter10_ThreatModel";
+import { Chapter11_Wiring } from "@/chapters/Chapter11_Wiring";
 
 interface Chapter {
   num: string;
@@ -36,7 +37,7 @@ const chapters: Chapter[] = [
   { num: "8", slug: "access-tokens", title: "Access Tokens & Introspection", Component: Chapter8_AccessTokens },
   { num: "9", slug: "refresh-tokens", title: "Refresh Tokens", Component: Chapter9_Refresh },
   { num: "10", slug: "threat-model", title: "Threat Model", Component: Chapter10_ThreatModel },
-  { num: "11", slug: "wiring", title: "Wiring into client-side-chat" },
+  { num: "11", slug: "wiring", title: "Wiring into client-side-chat", Component: Chapter11_Wiring },
 ];
 
 export function App() {

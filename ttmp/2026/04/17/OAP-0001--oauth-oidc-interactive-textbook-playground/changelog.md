@@ -95,3 +95,12 @@ Step 9: chapters 5-7 (Auth Request inspector, Token Endpoint exchange, ID Tokens
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter6_TokenEndpoint.tsx — token exchange widget
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter7_IDTokens.tsx — JWT decoder + JWKS verifier
 
+
+## 2026-04-17
+
+Step 10: chapters 8-10 (Access Tokens + Introspection, Refresh rotation, Threat Model)
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter10_ThreatModel.tsx — narrative + deliberately-broken flows
+
