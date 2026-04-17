@@ -13,5 +13,5 @@
 - [x] Write chapters 1-4 (Why OAuth, Clients+Scopes, Auth Code Flow, PKCE)
 - [x] Write chapters 5-7 (Auth Request, Token Endpoint, ID Tokens)
 - [x] Write chapters 8-10 (Access Tokens+Introspection, Refresh, Threat Model)
-- [ ] Write chapter 11 (Wiring into client-side-chat)
+- [x] Write chapter 11 (Wiring into client-side-chat)
 - [ ] Playbook + polish (README, run instructions)

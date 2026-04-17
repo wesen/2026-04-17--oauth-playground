@@ -113,3 +113,13 @@ Step 11: chapter 11 — reference recipe for wiring auth into ../2026-04-17--cli
 
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter11_Wiring.tsx — concrete retrofit plan for client-side-chat
 
+
+## 2026-04-17
+
+Step 12: playbook + polished README; end-to-end smoke all green (SPA, 9 lab endpoints, real auth code flow with PKCE, jwt verify, introspect, whoami, refresh rotation)
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/README.md — front page
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/ttmp/2026/04/17/OAP-0001--oauth-oidc-interactive-textbook-playground/playbook/01-run-the-textbook.md — runbook + debug notes
+
