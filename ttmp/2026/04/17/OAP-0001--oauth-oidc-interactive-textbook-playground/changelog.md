@@ -104,3 +104,12 @@ Step 10: chapters 8-10 (Access Tokens + Introspection, Refresh rotation, Threat 
 
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter10_ThreatModel.tsx — narrative + deliberately-broken flows
 
+
+## 2026-04-17
+
+Step 11: chapter 11 — reference recipe for wiring auth into ../2026-04-17--client-side-chat
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/frontend/src/chapters/Chapter11_Wiring.tsx — concrete retrofit plan for client-side-chat
+
