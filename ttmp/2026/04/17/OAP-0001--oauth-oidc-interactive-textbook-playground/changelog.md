@@ -24,3 +24,13 @@ Step 3: vendor OIDC server into internal/oidc; wire Server.Routes; smoke-test di
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/cmd/oauth-playground/main.go — Wires oidc.Server.Routes into the mux
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/oidc/server.go — Embedded OIDC server (fosite-backed)
 
+
+## 2026-04-17
+
+Step 4: lab API skeleton + trace-capturing httpx client; 9 stubbed /api/lab/* routes registered
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/httpx/trace.go — TracingClient + Recorder + TraceEntry
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/lab/handler.go — /api/lab/* route registration and uniform Envelope
+

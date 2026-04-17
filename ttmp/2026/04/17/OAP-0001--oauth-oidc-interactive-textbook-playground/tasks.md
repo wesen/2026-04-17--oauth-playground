@@ -5,7 +5,7 @@
 - [x] Add tasks here
 
 - [x] Scaffold repo (go.mod, layout, Makefile, README)
-- [ ] Vendor the OIDC server into internal/oidc
+- [x] Vendor the OIDC server into internal/oidc
 - [ ] Build the Lab API skeleton (internal/lab)
 - [ ] Implement Lab API endpoints (discovery, pkce, authorize-url, exchange-code, jwt/decode, jwks, introspect, refresh)
 - [ ] Scaffold React+Vite+RTK-Query frontend + go:embed

@@ -6,10 +6,10 @@
 package lab
 
 import (
+	"encoding/json"
+	"io"
 	"net/http"
 	"strings"
-
-	"github.com/rs/zerolog/log"
 
 	"github.com/wesen/oauth-playground/internal/httpx"
 	"github.com/wesen/oauth-playground/internal/oidc"
@@ -62,53 +62,34 @@ func writeEnvelope(w http.ResponseWriter, result any, rec *httpx.Recorder, notes
 	httpx.WriteJSON(w, http.StatusOK, env)
 }
 
-// --- stubs (filled in by task 4) ---
-
-func (h *Handler) handleDiscovery(w http.ResponseWriter, r *http.Request) {
-	log.Debug().Str("endpoint", "/api/lab/discovery").Msg("stub")
-	rec := &httpx.Recorder{}
-	writeEnvelope(w, map[string]string{"status": "stub"}, rec, []string{"Task 4 will implement this."}, nil)
+// decodeJSONBody deserializes a JSON request body into dst. A nil body yields
+// nil, which lets handlers accept both empty POSTs and POSTs with a JSON body.
+func decodeJSONBody(r *http.Request, dst any) error {
+	if r.Body == nil {
+		return nil
+	}
+	defer func() { _ = r.Body.Close() }()
+	raw, err := io.ReadAll(r.Body)
+	if err != nil {
+		return err
+	}
+	if len(raw) == 0 {
+		return nil
+	}
+	if err := json.Unmarshal(raw, dst); err != nil {
+		return err
+	}
+	return nil
 }
 
-func (h *Handler) handlePKCE(w http.ResponseWriter, r *http.Request) {
-	rec := &httpx.Recorder{}
-	writeEnvelope(w, map[string]string{"status": "stub"}, rec, []string{"Task 4 will implement this."}, nil)
-}
-
-func (h *Handler) handleAuthorizeURL(w http.ResponseWriter, r *http.Request) {
-	rec := &httpx.Recorder{}
-	writeEnvelope(w, map[string]string{"status": "stub"}, rec, []string{"Task 4 will implement this."}, nil)
-}
-
-func (h *Handler) handleExchangeCode(w http.ResponseWriter, r *http.Request) {
-	rec := &httpx.Recorder{}
-	writeEnvelope(w, map[string]string{"status": "stub"}, rec, []string{"Task 4 will implement this."}, nil)
-}
-
-func (h *Handler) handleJWTDecode(w http.ResponseWriter, r *http.Request) {
-	rec := &httpx.Recorder{}
-	writeEnvelope(w, map[string]string{"status": "stub"}, rec, []string{"Task 4 will implement this."}, nil)
-}
-
-func (h *Handler) handleJWKS(w http.ResponseWriter, r *http.Request) {
-	rec := &httpx.Recorder{}
-	writeEnvelope(w, map[string]string{"status": "stub"}, rec, []string{"Task 4 will implement this."}, nil)
-}
-
-func (h *Handler) handleIntrospect(w http.ResponseWriter, r *http.Request) {
-	rec := &httpx.Recorder{}
-	writeEnvelope(w, map[string]string{"status": "stub"}, rec, []string{"Task 4 will implement this."}, nil)
-}
-
-func (h *Handler) handleRefresh(w http.ResponseWriter, r *http.Request) {
-	rec := &httpx.Recorder{}
-	writeEnvelope(w, map[string]string{"status": "stub"}, rec, []string{"Task 4 will implement this."}, nil)
-}
-
-// handleWhoami is a protected-resource example used by chapter 8. It reads
-// the Authorization: Bearer <token> header and introspects the token using
-// the embedded OIDC server's IntrospectAccessToken method.
-func (h *Handler) handleWhoami(w http.ResponseWriter, r *http.Request) {
-	rec := &httpx.Recorder{}
-	writeEnvelope(w, map[string]string{"status": "stub"}, rec, []string{"Task 4 will implement this."}, nil)
+// parseOrBadRequest decodes a JSON request body into dst. On error it writes
+// a fully-formed Envelope with an error note and returns false; callers
+// should simply return from the handler when this returns false.
+func parseOrBadRequest(w http.ResponseWriter, r *http.Request, dst any) bool {
+	if err := decodeJSONBody(r, dst); err != nil {
+		rec := &httpx.Recorder{}
+		writeEnvelope(w, nil, rec, nil, []string{"invalid JSON body: " + err.Error()})
+		return false
+	}
+	return true
 }

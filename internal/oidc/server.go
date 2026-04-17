@@ -217,9 +217,24 @@ func (s *Server) IntrospectAccessToken(ctx context.Context, token string) (strin
 		return "", "", false, err
 	}
 	_ = tt
+	// Prefer the session attached to the stored request (ar.GetSession()),
+	// because fosite hydrates the request's session from storage but may not
+	// populate the caller-supplied `sess` pointer. Fall back to the local
+	// sess and its Claims when necessary.
 	subject := ""
-	if sess.Claims != nil {
-		subject = sess.Claims.Subject
+	if ar != nil {
+		if arSess, ok := ar.GetSession().(*openid.DefaultSession); ok && arSess != nil {
+			subject = arSess.Subject
+			if subject == "" && arSess.Claims != nil {
+				subject = arSess.Claims.Subject
+			}
+		}
+	}
+	if subject == "" {
+		subject = sess.Subject
+		if subject == "" && sess.Claims != nil {
+			subject = sess.Claims.Subject
+		}
 	}
 	clientID := ""
 	if ar != nil && ar.GetClient() != nil {
@@ -408,6 +423,17 @@ func (s *Server) authorize(w http.ResponseWriter, r *http.Request) {
 			Audience:    []string{ar.GetClient().GetID()},
 		},
 		Headers: &jwt.Headers{Extra: map[string]any{"kid": "1"}},
+	}
+	// Auto-grant every requested scope and audience. This is a dev-time
+	// convenience — a production server would render a consent screen here.
+	// Without GrantScope, fosite issues a token with an empty scope string,
+	// which in particular means `openid` is not granted and no id_token is
+	// minted at the token endpoint.
+	for _, sc := range ar.GetRequestedScopes() {
+		ar.GrantScope(sc)
+	}
+	for _, aud := range ar.GetRequestedAudience() {
+		ar.GrantAudience(aud)
 	}
 	resp, err := s.Provider.NewAuthorizeResponse(ctx, ar, sess)
 	if err != nil {
