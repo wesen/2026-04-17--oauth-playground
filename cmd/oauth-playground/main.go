@@ -13,6 +13,7 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
+	"github.com/wesen/oauth-playground/internal/lab"
 	"github.com/wesen/oauth-playground/internal/oidc"
 )
 
@@ -50,7 +51,10 @@ func main() {
 		Str("default_user", oidcServer.User).
 		Msg("embedded OIDC server ready")
 
-	// TODO(OAP-0001 task 3): wire lab.Handler under /api/lab/
+	labHandler := lab.New(*issuer, oidcServer)
+	labHandler.Register(mux)
+	log.Info().Msg("lab API registered under /api/lab/")
+
 	// TODO(OAP-0001 task 5): serve embedded SPA at /
 
 	log.Info().Str("addr", *addr).Str("issuer", *issuer).Msg("starting oauth-playground")
