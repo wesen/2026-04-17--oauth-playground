@@ -1,9 +1,15 @@
 .claude/
 node_modules/
-frontend/dist/
+frontend/.pnpm-store/
 frontend/.vite/
 *.db
 *.sqlite
 /oauth-playground
 *.log
 .DS_Store
+
+# frontend/dist is the Vite output; committed only when we want the embed
+# to work without needing `pnpm build` first. Keep it out of git but force
+# its presence at go:embed time via a README note + Makefile target.
+frontend/dist/
+frontend/tsconfig.tsbuildinfo

@@ -4,15 +4,19 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"io/fs"
 	"net/http"
 	"os"
 	"os/signal"
+	"path"
+	"strings"
 	"syscall"
 	"time"
 
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
+	"github.com/wesen/oauth-playground/frontend"
 	"github.com/wesen/oauth-playground/internal/lab"
 	"github.com/wesen/oauth-playground/internal/oidc"
 )
@@ -55,7 +59,12 @@ func main() {
 	labHandler.Register(mux)
 	log.Info().Msg("lab API registered under /api/lab/")
 
-	// TODO(OAP-0001 task 5): serve embedded SPA at /
+	spaFS, err := frontend.FS()
+	if err != nil {
+		log.Fatal().Err(err).Msg("failed to open embedded frontend FS")
+	}
+	mux.Handle("/", spaFallbackHandler(spaFS))
+	log.Info().Msg("frontend SPA mounted at /")
 
 	log.Info().Str("addr", *addr).Str("issuer", *issuer).Msg("starting oauth-playground")
 
@@ -78,4 +87,28 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	_ = srv.Shutdown(ctx)
+}
+
+// spaFallbackHandler serves static assets from fsys and falls back to
+// index.html for any unknown path, so the React router can handle
+// client-side routes like /ch/pkce on a full page reload.
+func spaFallbackHandler(fsys fs.FS) http.Handler {
+	fileServer := http.FileServer(http.FS(fsys))
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		p := path.Clean(r.URL.Path)
+		if p == "/" {
+			fileServer.ServeHTTP(w, r)
+			return
+		}
+		// Attempt to open the requested file; if it does not exist, rewrite
+		// to index.html so the SPA router can take over.
+		f, err := fsys.Open(strings.TrimPrefix(p, "/"))
+		if err != nil {
+			r.URL.Path = "/"
+			fileServer.ServeHTTP(w, r)
+			return
+		}
+		_ = f.Close()
+		fileServer.ServeHTTP(w, r)
+	})
 }

@@ -34,3 +34,18 @@ Step 4: lab API skeleton + trace-capturing httpx client; 9 stubbed /api/lab/* ro
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/httpx/trace.go — TracingClient + Recorder + TraceEntry
 - /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/lab/handler.go — /api/lab/* route registration and uniform Envelope
 
+
+## 2026-04-17
+
+Step 5: all 9 lab endpoints implemented; oidc.Server patched to grant scopes and surface subject from stored request session; e2e curl flow verified
+
+### Related Files
+
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/lab/authorize.go — authorize URL builder with per-param notes
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/lab/discovery.go — discovery fetch + per-field annotations
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/lab/exchange.go — code exchange + refresh grant against /oauth2/token
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/lab/introspect.go — introspection + whoami protected resource
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/lab/jwt.go — JWT decode + RS256 JWKS verification
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/lab/pkce.go — code_verifier + S256 challenge generator
+- /home/manuel/code/wesen/2026-04-17--oauth-playground/internal/oidc/server.go — auto-grant scopes and fix introspection subject lookup
+
