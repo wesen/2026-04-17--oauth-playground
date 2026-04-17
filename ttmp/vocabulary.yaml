@@ -5,6 +5,14 @@ topics:
       description: Backend services
     - slug: websocket
       description: WebSocket lifecycle & events
+    - slug: oauth
+      description: OAuth 2.0 / OIDC protocol and flows
+    - slug: frontend
+      description: Frontend UI code (React/Vite/RTK Query)
+    - slug: textbook
+      description: Interactive documentation and learning material
+    - slug: pkce
+      description: PKCE (Proof Key for Code Exchange) extension
 docTypes:
     - slug: design-doc
       description: Structured rationale and architecture notes

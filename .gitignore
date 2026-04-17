@@ -1,0 +1,9 @@
+.claude/
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.db
+*.sqlite
+/oauth-playground
+*.log
+.DS_Store
